@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Upload Music</title>
+</head>
+<body>
+
+<h2>Upload Music</h2>
+
+<div th:if="${error}" style="color:red">
+    <p th:text="${error}"></p>
+</div>
+
+<form th:action="@{/save}" th:object="${musicForm}"
+      method="post" enctype="multipart/form-data">
+
+    <p>Name: <input type="text" th:field="*{name}" required></p>
+
+    <p>Artist: <input type="text" th:field="*{artist}" required></p>
+
+    <p>Category: <input type="text" th:field="*{category}" required></p>
+
+    <p>Music File:
+        <input type="file" th:field="*{musicFile}" required>
+    </p>
+
+    <button type="submit">Upload</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Kết quả tờ khai</title>
+</head>
+<body>
+
+<h2>Thông tin tờ khai</h2>
+
+<p>Họ tên: <span th:text="${data.fullName}"></span></p>
+<p>Năm sinh: <span th:text="${data.birthYear}"></span></p>
+<p>Giới tính: <span th:text="${data.gender}"></span></p>
+<p>Quốc tịch: <span th:text="${data.nationality}"></span></p>
+
+<p>CMND/Hộ chiếu: <span th:text="${data.idNumber}"></span></p>
+
+<h3>Triệu chứng:</h3>
+<ul>
+    <li th:each="s : ${data.symptoms}" th:text="${s}"></li>
+</ul>
+
+<h3>Lịch sử phơi nhiễm:</h3>
+<ul>
+    <li th:each="e : ${data.exposureHistory}" th:text="${e}"></li>
+</ul>
+
+<a th:href="@{/form}">Cập nhật lại</a>
+
+</body>
+</html>

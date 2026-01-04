@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Music List</title>
+</head>
+<body>
+<h2>Uploaded Music</h2>
+
+<a th:href="@{/upload}">Upload new music</a>
+
+<table border="1" cellpadding="5">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Artist</th>
+        <th>Category</th>
+        <th>File</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="m : ${musics}">
+        <td th:text="${m.name}"></td>
+        <td th:text="${m.artist}"></td>
+        <td th:text="${m.category}"></td>
+        <td>
+            <a th:href="@{'/music/' + ${m.filePath}}"
+               th:text="${m.filePath}"></a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tờ khai y tế</title>
+</head>
+<body>
+
+<h2>Tờ Khai Y Tế</h2>
+
+<div th:if="${errors}">
+    <p style="color:red" th:each="e : ${errors}" th:text="${e}"></p>
+</div>
+
+<form th:action="@{/submit}" th:object="${healthForm}" method="post">
+
+    <p>Họ tên: <input type="text" th:field="*{fullName}"/></p>
+
+    <p>Năm sinh:
+        <select th:field="*{birthYear}">
+            <option th:each="y : ${years}" th:value="${y}" th:text="${y}"></option>
+        </select>
+    </p>
+
+    <p>Giới tính:
+        <select th:field="*{gender}">
+            <option th:each="g : ${genders}" th:value="${g}" th:text="${g}"></option>
+        </select>
+    </p>
+
+    <p>Quốc tịch:
+        <select th:field="*{nationality}">
+            <option th:each="n : ${nationalities}" th:value="${n}" th:text="${n}"></option>
+        </select>
+    </p>
+
+    <p>Số hộ chiếu/CMND: <input type="text" th:field="*{idNumber}"/></p>
+
+    <h3>Triệu chứng</h3>
+    <div th:each="s : ${symptomsList}">
+        <input type="checkbox" th:value="${s}" th:field="*{symptoms}"/> <span th:text="${s}"></span>
+    </div>
+
+    <h3>Lịch sử phơi nhiễm</h3>
+    <div th:each="e : ${exposureList}">
+        <input type="checkbox" th:value="${e}" th:field="*{exposureHistory}"/> <span th:text="${e}"></span>
+    </div>
+
+    <button type="submit">Gửi tờ khai</button>
+
+</form>
+
+</body>
+</html>
